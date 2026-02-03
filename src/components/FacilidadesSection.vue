@@ -4,20 +4,46 @@ import { ref, computed } from 'vue'
 // Apartment types with their photos
 const apartmentTypes = ref([
   {
-    id: 'suite-master',
-    name: 'Suíte Master',
-    price: 'R$ 450',
-    thumbnail: 'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=150&h=100&fit=crop',
+    id: 'area-gourmet',
+    name: 'Área Gourmet',
+    description: 'Quiosque com parrilla uruguaia e bancada para refeições.',
+    thumbnail: '/facilities/piscina/2_piscina_vale.jpg',
     photos: [
-      'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1200&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1200&h=800&fit=crop',
-      'https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1200&h=800&fit=crop',
+      '/facilities/piscina/2_piscina_vale.jpg',
+      '/facilities/piscina/3_piscina_espreguicadeira.jpg',
+      '/facilities/piscina/1_piscina_casa.jpg',
+      '/facilities/piscina/piscina_cascata.jpg',
+      '/facilities/piscina/piscina_amenita.jpg',
+    ]
+  },
+  {
+    id: 'piscina',
+    name: 'Piscina',
+    description: 'Deck com piscina, hidromassagem, cascata, espreguiçadeiras e chuveiro externo.',
+    thumbnail: '/facilities/piscina/2_piscina_vale.jpg',
+    photos: [
+      '/facilities/piscina/2_piscina_vale.jpg',
+      '/facilities/piscina/3_piscina_espreguicadeira.jpg',
+      '/facilities/piscina/1_piscina_casa.jpg',
+      '/facilities/piscina/piscina_cascata.jpg',
+      '/facilities/piscina/piscina_amenita.jpg',
+    ]
+  },
+  {
+    id: 'ap-1-quarto',
+    name: 'Apartamento Térreo',
+    description: 'Apartamento com 1 quarto, sala, cozinha, banheiro e varanda privativa.',
+    thumbnail: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=150&h=100&fit=crop',
+    photos: [
+      'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1200&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=1200&h=800&fit=crop',
+      'https://images.unsplash.com/photo-1560185893-a55cbc8c57e8?w=1200&h=800&fit=crop',
     ]
   },
   {
     id: 'suite-casal',
-    name: 'Suíte Casal',
-    price: 'R$ 320',
+    name: 'Apartamento com Sacada',
+    description: 'Apartamento de 2 quartos com sala, cozinha, banheiro e sacada.',
     thumbnail: 'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=150&h=100&fit=crop',
     photos: [
       'https://images.unsplash.com/photo-1566665797739-1674de7a421a?w=1200&h=800&fit=crop',
@@ -66,8 +92,8 @@ function prevPhoto() {
       <!-- Left side - Title and Room list -->
       <div class="left-panel">
         <div class="left-content">
-          <span class="section-label">CONHEÇA NOSSOS QUARTOS</span>
-          <h2 class="section-title">Acomodações<br>exclusivas</h2>
+          <span class="section-label">CONHEÇA NOSSAS INSTALAÇÕES</span>
+          <h2 class="section-title"><strong>Nossos Espaços</strong></h2>
           
           <div class="room-list">
             <div 
@@ -80,7 +106,7 @@ function prevPhoto() {
               <img :src="apartment.thumbnail" :alt="apartment.name" class="room-thumb">
               <div class="room-info">
                 <h3 class="room-name">{{ apartment.name }}</h3>
-                <p class="room-price">A partir de <strong>{{ apartment.price }}</strong>/noite</p>
+                <p class="room-price">{{ apartment.description }}</p>
               </div>
             </div>
           </div>
@@ -120,16 +146,18 @@ function prevPhoto() {
 
 <style scoped>
 .instalacoes-section {
-  background: #c9c4c4;
+  background: #f0e8e8;
   position: relative;
   z-index: 1;
-  padding: 4rem;
+  padding-top: 14rem;
+  padding-bottom: 6rem;
 }
 
 .instalacoes-container {
   display: flex;
   min-height: 600px;
-  max-width: 1400px;
+  max-height: 900px;
+  max-width: 100%;
   margin: 0 auto;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
 }
@@ -217,7 +245,7 @@ function prevPhoto() {
 .room-price {
   font-family: var(--font-sans);
   font-size: 0.95rem;
-  color: #888;
+  color: #363636;
   font-weight: 300;
 }
 

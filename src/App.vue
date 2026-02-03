@@ -14,23 +14,10 @@ import FooterSection from './components/FooterSection.vue'
     <Navbar />
     <HeroSection />
     <BookingCard />
-    
-    <div class="section-spacer"></div>
-    
     <FacilidadesSection />
-    
-    <div class="section-spacer"></div>
-    
     <LocalizacaoSection />
-    
-    <div class="section-spacer"></div>
-    
     <AvaliacoesSection />
-    
-    <div class="section-spacer"></div>
-    
     <AboutSection />
-    
     <FooterSection />
   </div>
 </template>
@@ -43,14 +30,4 @@ import FooterSection from './components/FooterSection.vue'
   overflow-x: hidden;
 }
 
-.section-spacer {
-  height: 160px;
-  background: #c9c4c4;
-}
-
-@media (max-width: 768px) {
-  .section-spacer {
-    height: 120px;
-  }
-}
 </style>

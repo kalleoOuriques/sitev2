@@ -3,7 +3,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 
 const isScrolled = ref(false)
 const mobileMenuOpen = ref(false)
-const logoSrc = ref('/logo.png')
+const logoSrc = ref('/roundedLogo.png')
 
 function handleScroll() {
   isScrolled.value = window.scrollY > 50
@@ -31,8 +31,8 @@ onUnmounted(() => {
     <div class="navbar-container">
       <!-- Left menu items -->
       <ul class="navbar-menu navbar-menu-left">
-        <li><a href="#home" class="navbar-link active">Home</a></li>
-        <li><a href="#disponibilidade" class="navbar-link">Disponibilidade</a></li>
+        <li><a href="#home" class="navbar-link ">Reservar</a></li>
+        <li><a href="#facilidades" class="navbar-link">Instalações</a></li>
       </ul>
       
       <!-- Center logo -->
@@ -43,13 +43,12 @@ onUnmounted(() => {
           class="navbar-logo-img"
           @error="$event.target.style.display='none'"
         >
-        <span class="navbar-logo-placeholder">VB</span>
       </a>
       
       <!-- Right menu items -->
       <ul class="navbar-menu navbar-menu-right">
-        <li><a href="#facilidades" class="navbar-link">Instalações</a></li>
         <li><a href="#localizacao" class="navbar-link">Localização</a></li>
+        <li><a href="#avaliacoes" class="navbar-link">Avaliações</a></li>
       </ul>
       
       <!-- Mobile toggle -->
@@ -62,7 +61,7 @@ onUnmounted(() => {
     <!-- Mobile Menu -->
     <div class="mobile-menu" :class="{ 'mobile-menu-open': mobileMenuOpen }">
       <a href="#home" class="mobile-link" @click="closeMobileMenu">Home</a>
-      <a href="#disponibilidade" class="mobile-link" @click="closeMobileMenu">Disponibilidade</a>
+      <a href="#" class="mobile-link" @click="closeMobileMenu">Reservar</a>
       <a href="#facilidades" class="mobile-link" @click="closeMobileMenu">Instalações</a>
       <a href="#localizacao" class="mobile-link" @click="closeMobileMenu">Localização</a>
     </div>
@@ -103,7 +102,7 @@ onUnmounted(() => {
 }
 
 .navbar-logo-img {
-  height: 60px;
+  height: 80px;
   width: auto;
   object-fit: contain;
 }

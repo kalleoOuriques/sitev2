@@ -2,7 +2,7 @@
   <section id="home" class="hero">
     <div class="hero-overlay"></div>
     <div class="hero-content">
-      <span class="hero-subtitle fade-in-up">Bem-vindo ao</span>
+      <span class="hero-subtitle fade-in-up">Bem-vindo a</span>
       <h1 class="hero-title fade-in-up delay-1">Villa Barong</h1>
       <p class="hero-tagline fade-in-up delay-2">Pousada & Refúgio</p>
     </div>
@@ -15,7 +15,7 @@
   background: linear-gradient(135deg, #722F37 0%, #5C252C 50%, #4A1F24 100%);
   background-image: 
     linear-gradient(135deg, rgba(114, 47, 55, 0.92) 0%, rgba(92, 37, 44, 0.88) 50%, rgba(74, 31, 36, 0.92) 100%),
-    url('https://images.unsplash.com/photo-1571896349842-33c89424de2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+    url('/public/facilities/apartamento_2_quartos/vista_sacada_2.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;

@@ -5,10 +5,9 @@
       <h2 class="section-title">Localização</h2>
       <div class="section-divider"></div>
       <p class="section-text">
-        Estamos localizados na deslumbrante Praia do Rosa, um dos destinos mais
-        encantadores do litoral catarinense, cercados pela natureza exuberante.
+        Localizados no coração do Rosa, no centrinho, oferecemos a conveniência de fazer tudo a pé. Confira a distância até os principais pontos da região.
       </p>
-      
+      <LocationPlaces :places="places" />
       <div class="map-container">
         <iframe 
           src="https://maps.google.com/maps?q=Villa+Barong+Praia+do+Rosa,+Imbituba,+SC,+Brazil&t=&z=15&ie=UTF8&iwloc=&output=embed"
@@ -22,36 +21,71 @@
         ></iframe>
       </div>
       
-      <div class="location-details">
-        <div class="location-card">
-          <span class="location-icon">📍</span>
-          <div class="location-text">
-            <strong>Villa Barong</strong>
-            <span>Praia do Rosa, Imbituba - SC</span>
-          </div>
-        </div>
-        <div class="location-card">
-          <span class="location-icon">🚗</span>
-          <div class="location-text">
-            <strong>Como chegar</strong>
-            <span>A 90km de Florianópolis</span>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 </template>
 
+<script setup>
+import LocationPlaces from './LocationPlaces.vue'
+
+const places = [
+  {
+    name: 'Bukit',
+    category: 'Restaurante',
+    distance: '2 min a pé',
+    image: '/places/bukit.png', // dentro de public/locais/
+  },
+  {
+    name: 'Gohen',
+    category: 'Restaurante',
+    distance: '2 min a pé',
+    image: '/places/gohen.jpeg',
+  },
+  {
+    name: 'Aloha',
+    category: 'Bar',
+    distance: '4 min a pé',
+    image: '/places/aloha.png',
+  },
+  {
+    name: 'Layback',
+    category: 'Food park',
+    distance: '2 min a pé',
+    image: '/places/layback.png',
+  },
+  {
+    name: 'Made in Guarda',
+    category: 'Loja de roupa',
+    distance: '2 min a pé',
+    image: '/places/madeinguarda.png', // dentro de public/locais/
+  },
+  {
+    name: 'Panda',
+    category: 'Skate Shop',
+    distance: '4 min a pé',
+    image: '/places/panda.jpeg',
+  }
+]
+</script>
+
 <style scoped>
 .localizacao-section {
   padding: 5rem 2rem;
-  background: var(--color-white);
+  background: #f0e8e8;
   text-align: center;
 }
+
+.map-container {
+  margin-top: 4rem; /* você já tem 2.5rem, pode manter */
+}
+
 
 .section-content {
   max-width: 1200px;
   margin: 0 auto;
+  background-color: var(--color-white);
+  padding: 2rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
 }
 
 .section-label {
