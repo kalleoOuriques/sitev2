@@ -8,8 +8,7 @@ export function useBooking() {
   const showCheckInCalendar = ref(false)
   const showCheckOutCalendar = ref(false)
 
-  // WhatsApp number (replace with your actual number)
-  const whatsappNumber = ref('5511999999999')
+  const whatsappNumber = ref('5548988697015')
 
   // Current date for calendar
   const currentMonth = ref(new Date().getMonth())
@@ -200,4 +199,3 @@ export function useBooking() {
     openWhatsApp
   }
 }
-

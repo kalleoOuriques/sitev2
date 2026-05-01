@@ -9,6 +9,40 @@ function handleScroll() {
   isScrolled.value = window.scrollY > 50
 }
 
+function scrollToSection(event, targetId, options = {}) {
+  event.preventDefault()
+
+  const el = document.getElementById(targetId)
+  if (!el || typeof el.scrollIntoView !== 'function') return
+
+  el.scrollIntoView({
+    behavior: 'smooth',
+    block: options.block ?? 'start',
+    inline: 'nearest',
+  })
+
+  if (options.closeMenu) {
+    closeMobileMenu()
+  }
+}
+
+function scrollToBooking(event, options = {}) {
+  event.preventDefault()
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth',
+  })
+
+  if (typeof window !== 'undefined') {
+    window.dispatchEvent(new CustomEvent('booking-card-highlight'))
+  }
+
+  if (options.closeMenu) {
+    closeMobileMenu()
+  }
+}
+
 function toggleMobileMenu() {
   mobileMenuOpen.value = !mobileMenuOpen.value
 }
@@ -31,8 +65,29 @@ onUnmounted(() => {
     <div class="navbar-container">
       <!-- Left menu items -->
       <ul class="navbar-menu navbar-menu-left">
-        <li><a href="#home" class="navbar-link ">Reservar</a></li>
-        <li><a href="#facilidades" class="navbar-link">Instalações</a></li>
+        <li>
+          <a href="#disponibilidade" class="navbar-link" @click="scrollToBooking">
+            Reservar
+          </a>
+        </li>
+        <li>
+          <a
+            href="#facilidades"
+            class="navbar-link"
+            @click="(event) => scrollToSection(event, 'facilidades', { block: 'center' })"
+          >
+            Instalações
+          </a>
+        </li>
+        <li>
+          <a
+            href="#avaliacoes"
+            class="navbar-link"
+            @click="(event) => scrollToSection(event, 'avaliacoes', { block: 'center' })"
+          >
+            Avaliações
+          </a>
+        </li>
       </ul>
       
       <!-- Center logo -->
@@ -47,8 +102,17 @@ onUnmounted(() => {
       
       <!-- Right menu items -->
       <ul class="navbar-menu navbar-menu-right">
+        <li>
+          <a
+            href="#sobre"
+            class="navbar-link"
+            @click="(event) => scrollToSection(event, 'sobre', { block: 'center' })"
+          >
+            Nossa história
+          </a>
+        </li>
         <li><a href="#localizacao" class="navbar-link">Localização</a></li>
-        <li><a href="#avaliacoes" class="navbar-link">Avaliações</a></li>
+        <li><a href="#contato" class="navbar-link">Contato</a></li>
       </ul>
       
       <!-- Mobile toggle -->
@@ -60,10 +124,30 @@ onUnmounted(() => {
     </div>
     <!-- Mobile Menu -->
     <div class="mobile-menu" :class="{ 'mobile-menu-open': mobileMenuOpen }">
-      <a href="#home" class="mobile-link" @click="closeMobileMenu">Home</a>
-      <a href="#" class="mobile-link" @click="closeMobileMenu">Reservar</a>
-      <a href="#facilidades" class="mobile-link" @click="closeMobileMenu">Instalações</a>
+      <a href="#disponibilidade" class="mobile-link" @click="(event) => scrollToBooking(event, { closeMenu: true })">Reservar</a>
+      <a
+        href="#facilidades"
+        class="mobile-link"
+        @click="(event) => scrollToSection(event, 'facilidades', { block: 'center', closeMenu: true })"
+      >
+        Instalações
+      </a>
+      <a
+        href="#avaliacoes"
+        class="mobile-link"
+        @click="(event) => scrollToSection(event, 'avaliacoes', { block: 'center', closeMenu: true })"
+      >
+        Avaliações
+      </a>
+      <a
+        href="#sobre"
+        class="mobile-link"
+        @click="(event) => scrollToSection(event, 'sobre', { block: 'center', closeMenu: true })"
+      >
+        Nossa história
+      </a>
       <a href="#localizacao" class="mobile-link" @click="closeMobileMenu">Localização</a>
+      <a href="#contato" class="mobile-link" @click="closeMobileMenu">Contato</a>
     </div>
   </nav>
 </template>
@@ -217,6 +301,18 @@ onUnmounted(() => {
 }
 
 @media (max-width: 900px) {
+  .navbar {
+    padding: 0.75rem 1.25rem;
+  }
+
+  .navbar-scrolled {
+    padding: 0.55rem 1.25rem;
+  }
+
+  .navbar-logo-img {
+    height: 64px;
+  }
+
   .navbar-menu {
     display: none;
   }
@@ -236,7 +332,15 @@ onUnmounted(() => {
 
 @media (max-width: 480px) {
   .navbar {
-    padding: 1rem;
+    padding: 0.6rem 1rem;
+  }
+
+  .navbar-scrolled {
+    padding: 0.45rem 1rem;
+  }
+
+  .navbar-logo-img {
+    height: 56px;
   }
 
   .navbar-logo-placeholder {

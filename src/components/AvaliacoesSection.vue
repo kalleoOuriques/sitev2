@@ -4,62 +4,87 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 const avaliacoes = ref([
   {
     id: 1,
-    nome: 'Maria Silva',
-    cidade: 'São Paulo, SP, Brasil',
-    foto: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop&crop=face',
-    nota: 5,
-    texto: 'Experiência incrível! O lugar é maravilhoso, a equipe super atenciosa e o café da manhã delicioso. Com certeza voltaremos!',
-    data: 'Janeiro 2026'
+    nome: 'Alice',
+    cidade: 'Rio Grande do Sul, Brasil',
+    foto: '/guests/alice.jpg',
+    texto: 'Experiência impecável! O ambiente é extremamente acolhedor, com um cuidado nítido em cada detalhe. O espaço estava impecável na limpeza e organização, o que fez com que nos sentíssemos em casa desde o primeiro minuto.​Além disso, a descrição do anúncio é fiel à realidade, o que você vê nas fotos é exatamente o que encontra ao chegar.​Um agradecimento especial ao Kalleo e seus pais, que foram anfitriões fantásticos, sempre prestativos e gentis.',
+    data: 'Março 2026'
   },
   {
     id: 2,
-    nome: 'João Santos',
-    cidade: 'Curitiba, PR, Brasil',
-    foto: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face',
-    nota: 5,
-    texto: 'Melhor pousada da Praia do Rosa! Ambiente aconchegante, quartos impecáveis e uma vista de tirar o fôlego. Recomendo demais!',
-    data: 'Dezembro 2025'
+    nome: 'Jamie',
+    cidade: 'Austrália',
+    foto: '/guests/jamie.jpg',
+    texto: 'The entire family was so helpful and kind super responsive to everything we needed helped us a lot!!! the place was beautiful highly recommended staying here!!!',
+    data: 'Janeiro 2026'
   },
   {
     id: 3,
-    nome: 'Ana Costa',
-    cidade: 'Porto Alegre, RS, Brasil',
-    foto: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150&h=150&fit=crop&crop=face',
-    nota: 5,
-    texto: 'Lugar perfeito para descansar! A pousada tem uma energia muito boa, os funcionários são muito simpáticos. Amamos!',
-    data: 'Novembro 2025'
+    nome: 'Alejandra',
+    cidade: 'Chile',
+    foto: '/guests/alejandra.jpg',
+    texto: 'Lugar precioso, con una vista increíble! Lo tiene todo! Queda cerca del centrihno y está super equipado. Puntos especiales a los dueños que nos atendieron muy bien, sobretodo porque íbamos con niños.',
+    data: 'Fevereiro 2026'
   },
   {
     id: 4,
-    nome: 'Carlos Oliveira',
-    cidade: 'Florianópolis, SC, Brasil',
-    foto: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&h=150&fit=crop&crop=face',
-    nota: 5,
-    texto: 'Passamos nossa lua de mel aqui e foi simplesmente perfeito. Romântico, tranquilo e com uma estrutura impecável.',
-    data: 'Outubro 2025'
+    nome: 'Lisiane',
+    cidade: 'Santa Catarina, Brasil',
+    foto: '/guests/lisiane.jpg',
+    texto: 'Desde antes da chegada fomos muito bem atendidos. Na chegada o acolhimento foi surpreendente. O lugar é bonito, instalações novas e bem cuidadas. Tudo muito limpo, desde as camas, banheiro e cozinha até a piscina e áreas de uso comum. Parabéns Kalleo e família, e muito obrigada. Voltaremos sempre!',
+    data: 'Fevereiro 2026'
   },
   {
     id: 5,
     nome: 'Fernanda Lima',
-    cidade: 'Rio de Janeiro, RJ, Brasil',
-    foto: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&h=150&fit=crop&crop=face',
-    nota: 5,
-    texto: 'A localização é privilegiada, pertinho da praia. O atendimento é excepcional e os quartos são muito confortáveis.',
+    cidade: 'Argentina',
+    foto: '/guests/lelia.jpg',
+    texto: 'La Estancia en Villa Barong, fue muy linda. Los anfitriones fueron muy cordiales y siempre dispuestos a resolvernos todo lo necesario. Volveremos y lo recomiendo',
     data: 'Setembro 2025'
-  }
+  },
+  {
+    id: 6,
+    nome: 'Dave',
+    cidade: 'Estados Unidos',
+    foto: '/guests/dave.jpg',
+    texto: 'My friends and I really enjoyed our stay at Kalleo’s place. The home was comfortable, convenient, and exactly what we needed for our trip. Kalleo was extremely responsive and always ready to help whenever we had a question. We’d happily stay here again.',
+    data: 'Setembro 2025'
+  },
+  {
+    id: 7,
+    nome: 'Eduardo',
+    cidade: 'Santa Catarina, Brasil',
+    foto: '/guests/eduardo.jpg',
+    texto: 'Anfitriões muito receptivos e flexíveis, foram extremamente queridos. Acomodação muito confortável, atendeu tranquilamente as nossas necessidades, considerando que estávamos em 4 pessoas. A localização é ótima e extremamente perto do centrinho, podendo fazer praticamente tudo a pé durante nossa estadia. Sem dúvidas, um bom lugar para ficar no Rosa.',
+    data: 'Janeiro 2026'
+  },
+  {
+    id: 8,
+    nome: 'Lia Fernanda',
+    cidade: 'Santa Catarina, Brasil',
+    foto: '/guests/lia.jpg',
+    texto: 'A estadia foi excelente. Estava tudo limpo e organizado para nos receber, e a localização é ótima! Comunicação boa e rápida com os anfitriões. Certamente voltarei qdo vier para o Rosa. Parabéns para a família que zela muito por esse lugar!',
+    data: 'Fevereiro 2026'
+  },
+
+
 ])
 
 const currentIndex = ref(0)
 const isTransitioning = ref(false)
 let intervalId = null
 
+/** Intervalo completo entre trocas automáticas (ms). Reinicia após clique manual. */
+const AUTOPLAY_MS = 15000
+
 const currentReview = computed(() => avaliacoes.value[currentIndex.value])
 
-function nextSlide() {
+function nextSlide(isAutomatic = false) {
   if (isTransitioning.value) return
   isTransitioning.value = true
   currentIndex.value = (currentIndex.value + 1) % avaliacoes.value.length
   setTimeout(() => (isTransitioning.value = false), 350)
+  if (!isAutomatic) startAutoPlay()
 }
 
 function prevSlide() {
@@ -67,6 +92,7 @@ function prevSlide() {
   isTransitioning.value = true
   currentIndex.value = (currentIndex.value - 1 + avaliacoes.value.length) % avaliacoes.value.length
   setTimeout(() => (isTransitioning.value = false), 350)
+  startAutoPlay()
 }
 
 function goToSlide(index) {
@@ -74,14 +100,19 @@ function goToSlide(index) {
   isTransitioning.value = true
   currentIndex.value = index
   setTimeout(() => (isTransitioning.value = false), 350)
+  startAutoPlay()
 }
 
 function startAutoPlay() {
-  intervalId = setInterval(() => nextSlide(), 5000)
+  stopAutoPlay()
+  intervalId = setInterval(() => nextSlide(true), AUTOPLAY_MS)
 }
 
 function stopAutoPlay() {
-  if (intervalId) clearInterval(intervalId)
+  if (intervalId != null) {
+    clearInterval(intervalId)
+    intervalId = null
+  }
 }
 
 onMounted(() => startAutoPlay())
@@ -95,38 +126,40 @@ onUnmounted(() => stopAutoPlay())
       <h2 class="section-title">Relatos</h2>
       <div class="section-divider"></div>
 
-      <div class="review-shell">
-        <button class="nav-btn prev" @click="prevSlide" :disabled="isTransitioning">
+      <div class="reviews-carousel">
+        <button class="nav-btn prev reviews-carousel__prev" @click="prevSlide" :disabled="isTransitioning">
           <span aria-hidden="true">‹</span>
           <span class="sr-only">Avaliação anterior</span>
         </button>
+        <div class="review-shell reviews-carousel__shell">
+          <article class="review-card" :class="{ transitioning: isTransitioning }">
 
-        <article class="review-card" :class="{ transitioning: isTransitioning }">
+            <div class="avatar-frame">
+              <img :src="currentReview.foto" :alt="currentReview.nome" class="avatar-img" loading="lazy">
+            </div>
 
-          <div class="avatar-frame">
-            <img :src="currentReview.foto" :alt="currentReview.nome" class="avatar-img" loading="lazy">
-          </div>
+            <h4 class="guest-name">{{ currentReview.nome }}</h4>
+            <p class="guest-location">{{ currentReview.cidade }}</p>
 
-          <h4 class="guest-name">{{ currentReview.nome }}</h4>
-          <p class="guest-location">{{ currentReview.cidade }}</p>
-
-          <p class="review-text">"{{ currentReview.texto }}"</p>
-        </article>
-
-        <button class="nav-btn next" @click="nextSlide" :disabled="isTransitioning">
+            <div class="review-text-holder">
+              <p class="review-text">"{{ currentReview.texto }}"</p>
+            </div>
+          </article>
+        </div>
+        <button class="nav-btn next reviews-carousel__next" @click="nextSlide()" :disabled="isTransitioning">
           <span aria-hidden="true">›</span>
           <span class="sr-only">Próxima avaliação</span>
         </button>
-      </div>
-      <div class="carousel-dots">
-        <button
-          v-for="(_, index) in avaliacoes"
-          :key="index"
-          class="dot"
-          :class="{ active: currentIndex === index }"
-          @click="goToSlide(index)"
-          :aria-label="`Ir para avaliação ${index + 1}`"
-        />
+        <div class="carousel-dots reviews-carousel__dots">
+          <button
+            v-for="(_, index) in avaliacoes"
+            :key="index"
+            class="dot"
+            :class="{ active: currentIndex === index }"
+            @click="goToSlide(index)"
+            :aria-label="`Ir para avaliação ${index + 1}`"
+          />
+        </div>
       </div>
     </div>
   </section>
@@ -173,17 +206,56 @@ onUnmounted(() => stopAutoPlay())
   margin: 0 auto 3rem;
 }
 
+.reviews-carousel {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  column-gap: 0.75rem;
+  row-gap: 1rem;
+  align-items: center;
+  grid-template-areas:
+    "prev shell next"
+    "dots dots dots";
+}
+
+.reviews-carousel__prev {
+  grid-area: prev;
+}
+
+.reviews-carousel__shell {
+  grid-area: shell;
+  min-width: 0;
+}
+
+.reviews-carousel__next {
+  grid-area: next;
+}
+
+.reviews-carousel__dots {
+  grid-area: dots;
+  justify-self: center;
+}
+
 .review-shell {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 1.5rem;
+  gap: 0;
+  width: 100%;
 }
 
 .review-card {
-  width: min(780px, 100%);
+  --review-card-height: 36rem;
+  width: min(860px, 100%);
+  height: var(--review-card-height);
+  min-height: var(--review-card-height);
+  max-height: var(--review-card-height);
   padding: 2.5rem 2.5rem 2.25rem;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
 }
 
 /* sensação de "folha" */
@@ -237,14 +309,15 @@ onUnmounted(() => stopAutoPlay())
 }
 
 .avatar-frame {
-  width: 110px;
-  height: 110px;
+  width: 150px;
+  height: 150px;
   border-radius: 999px;
   margin: 0 auto 1rem;
-  padding: 6px;
+  padding: 8px;
   background: var(--color-white);
   border: 2px solid rgba(0, 0, 0, 0.08);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+  flex-shrink: 0;
 }
 
 .avatar-img {
@@ -259,13 +332,43 @@ onUnmounted(() => stopAutoPlay())
   font-size: 1.3rem;
   color: var(--color-text);
   margin: 0 0 0.25rem;
+  flex-shrink: 0;
 }
 
 .guest-location {
   font-family: var(--font-sans);
   font-size: 0.95rem;
   color: var(--color-text-light);
-  margin: 0 0 1.35rem;
+  margin: 0 0 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Área flexível: texto centralizado no espaço (vertical e horizontal); rolagem se passar do tamanho */
+.review-text-holder {
+  flex: 1 1 auto;
+  min-height: 0;
+  align-self: stretch;
+  width: 100%;
+  max-width: 680px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  box-sizing: border-box;
+  padding-right: 4px;
+}
+
+.review-text-holder::-webkit-scrollbar {
+  width: 6px;
+}
+
+.review-text-holder::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
 }
 
 .review-text {
@@ -274,25 +377,52 @@ onUnmounted(() => stopAutoPlay())
   color: var(--color-text);
   line-height: 1.9;
   margin: 0;
-  max-width: 680px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
+  max-width: 100%;
   font-style: italic;
+  text-align: center;
+  text-wrap: balance;
+  box-sizing: border-box;
 }
 
 .nav-btn {
+  position: relative;
   width: 54px;
   height: 54px;
+  padding: 0;
+  margin: 0;
   border-radius: 50%;
   background: var(--color-white);
   border: 1px solid rgba(0, 0, 0, 0.08);
   cursor: pointer;
-  display: grid;
-  place-items: center;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 2rem;
+  line-height: 1;
   color: var(--color-text);
   transition: background 200ms ease, color 200ms ease, transform 200ms ease;
   flex-shrink: 0;
+}
+
+/* Um único elemento no fluxo centralizado; .sr-only fica fora do layout (absolute) */
+.nav-btn > span[aria-hidden="true"] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1em;
+  height: 1em;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 300;
+}
+
+/* Ajuste óptico: ‹ › costumam parecer deslocados no círculo */
+.nav-btn.prev > span[aria-hidden="true"] {
+  transform: translateX(-0.06em);
+}
+
+.nav-btn.next > span[aria-hidden="true"] {
+  transform: translateX(0.06em);
 }
 
 .nav-btn:hover {
@@ -311,7 +441,6 @@ onUnmounted(() => stopAutoPlay())
   display: flex;
   justify-content: center;
   gap: 0.6rem;
-  margin-top: 2rem;
 }
 
 .dot {
@@ -347,10 +476,11 @@ onUnmounted(() => stopAutoPlay())
 
 @media (max-width: 900px) {
   .review-shell {
-    gap: 0.75rem;
+    gap: 0;
   }
 
   .review-card {
+    --review-card-height: 33rem;
     padding: 2rem 1.5rem 1.75rem;
   }
 
@@ -361,9 +491,24 @@ onUnmounted(() => stopAutoPlay())
   }
 }
 
+@media (max-width: 768px) {
+  .reviews-carousel {
+    grid-template-columns: auto 1fr auto;
+    column-gap: 0.5rem;
+    grid-template-areas:
+      "shell shell shell"
+      "prev dots next";
+  }
+}
+
 @media (max-width: 520px) {
   .avaliacoes-section {
     padding: 3.5rem 1rem;
+  }
+
+  .review-card {
+    --review-card-height: 29rem;
+    padding: 1.5rem 1rem 1.25rem;
   }
 
   .review-title {
@@ -379,8 +524,8 @@ onUnmounted(() => stopAutoPlay())
   }
 
   .avatar-frame {
-    width: 96px;
-    height: 96px;
+    width: 120px;
+    height: 120px;
   }
 }
 </style>

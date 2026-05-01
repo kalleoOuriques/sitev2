@@ -1,19 +1,17 @@
 <template>
-  <section class="about-section">
+  <section id="sobre" class="about-section">
     <div class="about-content">
       <span class="section-label">SOBRE NÓS</span>
       <h2 class="about-title">Um refúgio especial<br>para você</h2>
       <div class="about-divider"></div>
       <p class="about-text">
-        Villa Barong é mais do que uma pousada – é um destino onde a 
-        tranquilidade encontra o conforto. Aqui, cada detalhe foi pensado 
-        para proporcionar uma experiência única de descanso e conexão 
-        com a natureza.
+      Somos uma pousada familiar que, por muito tempo, foi um sonho e hoje se tornou realidade.<br><br>
+      <span class="about-motto">"Conforto e praticidade no coração da Praia do Rosa."</span><br><br>
+      É assim que definimos nossa essência: um lugar acolhedor, pensado para quem busca tranquilidade e
+      a facilidade de estar perto de tudo.<br><br>
+      Oferecemos apartamentos completos de 1 e 2 quartos, pensados para o seu máximo conforto e privacidade. Cada unidade dispõe de sala e quarto em cômodos separados, varanda agradável, além de banheiro e cozinha totalmente privativos. A cozinha já vem equipada com louças, talheres, copos, taças e outros itens indispensáveis para você se sentir em casa. Para o seu descanso e lazer, os apartamentos contam com ar-condicionado nos quartos e Smart TV de tela plana. Também fornecemos toalhas e roupas de cama para tornar sua estadia ainda mais prática e relaxante.
       </p>
-      <p class="about-text">
-        Nossos espaços acolhedores e nossa equipe dedicada estão prontos 
-        para fazer da sua estadia um momento inesquecível.
-      </p>
+  
     </div>
   </section>
 </template>
@@ -59,9 +57,13 @@
   font-family: var(--font-sans);
   font-size: 1rem;
   font-weight: 300;
-  color: var(--color-text-light);
+  color: #000;
   line-height: 1.9;
   margin-bottom: 1.5rem;
+}
+
+.about-motto {
+  font-weight: 600;
 }
 
 @media (max-width: 768px) {
@@ -70,4 +72,3 @@
   }
 }
 </style>
-

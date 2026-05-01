@@ -37,23 +37,24 @@ defineEmits(['prevMonth', 'nextMonth', 'selectDate'])
 <style scoped>
 .calendar-dropdown {
   position: absolute;
-  top: 100%;
+  bottom: 100%;
   left: 50%;
   transform: translateX(-50%);
   width: 320px;
-  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
   background: var(--color-white);
   border-radius: 8px;
-  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
   padding: 1.5rem;
   z-index: 100;
+  transform-origin: bottom center;
   animation: scaleIn 0.2s ease-out;
 }
 
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: translateX(-50%) scale(0.95);
+    transform: translateX(-50%) scale(0.96);
   }
   to {
     opacity: 1;

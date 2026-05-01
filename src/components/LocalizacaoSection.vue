@@ -30,28 +30,40 @@ import LocationPlaces from './LocationPlaces.vue'
 
 const places = [
   {
-    name: 'Bukit',
-    category: 'Restaurante',
-    distance: '2 min a pé',
-    image: '/places/bukit.png', // dentro de public/locais/
-  },
-  {
-    name: 'Gohen',
-    category: 'Restaurante',
-    distance: '2 min a pé',
-    image: '/places/gohen.jpeg',
-  },
-  {
     name: 'Aloha',
     category: 'Bar',
     distance: '4 min a pé',
     image: '/places/aloha.png',
   },
   {
-    name: 'Layback',
-    category: 'Food park',
+    name: 'Quintal Butiá',
+    category: 'Casa noturna',
+    distance: '10 min a pé',
+    image: '/places/quintalbutia.png', // dentro de public/locais/
+  },
+  {
+    name: 'Pico da Tribo',
+    category: 'Casa noturna',
+    distance: '10 min a pé',
+    image: '/places/picodatribo.jpg', // dentro de public/locais/
+  },
+  {
+    name: 'Bukit',
+    category: 'Restaurante Steakhouse',
     distance: '2 min a pé',
-    image: '/places/layback.png',
+    image: '/places/bukit.png', // dentro de public/locais/
+  },
+  {
+    name: 'Silas',
+    category: 'Padaria',
+    distance: '2 min a pé',
+    image: '/places/silas.jpg', // dentro de public/locais/
+  },
+  {
+    name: 'Vavá',
+    category: 'Mercado',
+    distance: '2 min a pé',
+    image: '/places/mercadovava.png', // dentro de public/locais/
   },
   {
     name: 'Made in Guarda',
@@ -60,11 +72,17 @@ const places = [
     image: '/places/madeinguarda.png', // dentro de public/locais/
   },
   {
-    name: 'Panda',
-    category: 'Skate Shop',
-    distance: '4 min a pé',
-    image: '/places/panda.jpeg',
-  }
+    name: 'Gohen',
+    category: 'Restaurante Japonês',
+    distance: '2 min a pé',
+    image: '/places/gohen.jpeg',
+  },
+  {
+    name: 'Layback',
+    category: 'Food park',
+    distance: '2 min a pé',
+    image: '/places/layback.png',
+  },
 ]
 </script>
 

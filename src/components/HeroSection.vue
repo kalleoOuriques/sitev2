@@ -12,10 +12,11 @@
 <style scoped>
 .hero {
   min-height: 70vh;
+  --hero-bg-photo: url('/facilities/apartamento_sacada/apartamento_sacada_praia_do_rosa_villa_barong_home.webp');
   background: linear-gradient(135deg, #722F37 0%, #5C252C 50%, #4A1F24 100%);
-  background-image: 
+  background-image:
     linear-gradient(135deg, rgba(114, 47, 55, 0.92) 0%, rgba(92, 37, 44, 0.88) 50%, rgba(74, 31, 36, 0.92) 100%),
-    url('/public/facilities/apartamento_2_quartos/vista_sacada_2.jpg');
+    var(--hero-bg-photo);
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -33,7 +34,9 @@
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0, 0, 0, 0.3) 100%);
 }
 
 .hero-content {
@@ -104,6 +107,7 @@
   .hero {
     padding-top: 5rem;
     min-height: 60vh;
+    background-attachment: scroll;
   }
 
   .hero-title {

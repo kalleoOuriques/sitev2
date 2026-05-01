@@ -3,9 +3,9 @@ import Navbar from './components/Navbar.vue'
 import HeroSection from './components/HeroSection.vue'
 import BookingCard from './components/BookingCard.vue'
 import FacilidadesSection from './components/FacilidadesSection.vue'
-import LocalizacaoSection from './components/LocalizacaoSection.vue'
-import AboutSection from './components/AboutSection.vue'
 import AvaliacoesSection from './components/AvaliacoesSection.vue'
+import AboutSection from './components/AboutSection.vue'
+import LocalizacaoSection from './components/LocalizacaoSection.vue'
 import FooterSection from './components/FooterSection.vue'
 </script>
 
@@ -15,9 +15,9 @@ import FooterSection from './components/FooterSection.vue'
     <HeroSection />
     <BookingCard />
     <FacilidadesSection />
-    <LocalizacaoSection />
     <AvaliacoesSection />
     <AboutSection />
+    <LocalizacaoSection />
     <FooterSection />
   </div>
 </template>
